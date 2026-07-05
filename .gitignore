@@ -1,0 +1,9 @@
+# Carpetas de compilación de NetBeans
+build/
+dist/
+nbproject/private/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.log
