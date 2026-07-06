@@ -3,8 +3,6 @@ package bioimagen.interfaces;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
 import java.sql.*;
-import bioimagen.conexion.Conexion;
-import static javax.swing.JOptionPane.ERROR_MESSAGE;
 
 public class FormHistorialPaciente extends javax.swing.JInternalFrame {
 
@@ -101,7 +99,7 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
 
         private void btnHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistorialActionPerformed
 
-		String criterio = txtBusqueda.getText().trim(); // Aquí capturas lo que escriban (nombre o CURP)
+		String criterio = txtBusqueda.getText().trim();
 
 		if (criterio.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "Por favor, ingresa el Nombre o la CURP del paciente.", "Campo vacío", JOptionPane.WARNING_MESSAGE);
@@ -116,18 +114,13 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
 		};
 		modelo.addColumn("Folio");
 		modelo.addColumn("Fecha");
-		modelo.addColumn("Paciente"); // Sugerencia: agrega esta columna para confirmar de quién es
+		modelo.addColumn("Paciente"); 
 		modelo.addColumn("Estudio");
 		modelo.addColumn("Código");
 		modelo.addColumn("Estatus");
 		modelo.addColumn("Observaciones");
 		tblHistorial.setModel(modelo);
 
-		// =========================================================================
-		// NUEVA QUERY: Busca si coincide exactamente con la CURP OR si el nombre 
-		// contiene el texto que escribieron (el % ayuda a buscar nombres parciales)
-		// =========================================================================
-		// Agregamos 'td.observaciones' a la lista del SELECT
 		String sql = "SELECT t.folio, t.fecha_hoy, t.nombre_paciente, e.nombre_estudio, td.codigo_estudio, td.estatus, td.observaciones "
 			+ "FROM tickets t "
 			+ "INNER JOIN ticket_detalles td ON t.id_ticket = td.id_ticket "

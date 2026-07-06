@@ -138,7 +138,7 @@ public class Login extends javax.swing.JFrame {
 			this.dispose(); // Cerramos la ventana de login
 
 		} else {
-			JOptionPane.showMessageDialog(this, "CURP o Contraseña incorrectos.", "Error de acceso", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, "Usuario o Contraseña incorrectos.", "Error de acceso", JOptionPane.ERROR_MESSAGE);
 		}
 
         }//GEN-LAST:event_btnIngresarActionPerformed

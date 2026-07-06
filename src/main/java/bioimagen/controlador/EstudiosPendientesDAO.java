@@ -10,27 +10,32 @@ import java.util.List;
 
 public class EstudiosPendientesDAO {
 
-	public List<String[]> obtenerEstudiosFiltrados(String usuarioLogueado, String terminoBusqueda) {
-		Connection con = null;
-		PreparedStatement ps = null;
-		ResultSet rs = null;
-		List<String[]> lista = new ArrayList<>();
-		String sql = "";
+		private Connection con = null;
+		private PreparedStatement ps = null;
+		private ResultSet rs = null;
+		private boolean exito;
+		private int filas;
+		private String sqlActualizaEstatus;
 
-		// El usuario logueado es el ADMIN
-		if (usuarioLogueado.equalsIgnoreCase("admin")) {
+	public List<String[]> obtenerEstudiosFiltrados(String usuarioLogueado, String terminoBusqueda) {
+		
+		List<String[]> lista = new ArrayList<>();
+		String sqlObtenerEstudios = "";
+
+		if (usuarioLogueado.equalsIgnoreCase("admin")) {// El usuario logueado es el ADMIN
+		
 			if (terminoBusqueda == null || terminoBusqueda.trim().isEmpty() || terminoBusqueda.equalsIgnoreCase("admin")) {
-				// El admin no escribió nada (o escribió admin): Ve absolutamente todo de todo el mundo (Pendientes y Realizados)
-				sql = "SELECT td.id_detalle, t.folio, t.nombre_paciente, e.nombre_estudio, e.rama_estudio, u.nombre AS asignado_a, td.estatus "
-					+ "FROM ticket_detalles td "
+				 
+				sqlObtenerEstudios = "SELECT td.id_detalle, t.folio, t.nombre_paciente, e.nombre_estudio, e.rama_estudio, u.nombre AS asignado_a, td.estatus "
+					+ "FROM ticket_detalles td "// El admin no escribió nada o escribió admin ve absolutamente todo
 					+ "INNER JOIN tickets t ON td.id_ticket = t.id_ticket "
 					+ "INNER JOIN estudios e ON td.id_estudio = e.id_estudio "
 					+ "INNER JOIN usuarios u ON td.id_usuario = u.id_usu "
 					+ "ORDER BY t.folio DESC";
 			} else {
-				// El admin escribió la CURP de alguien: Ve todo (Pendientes y Realizados) de ese usuario en específico
-				sql = "SELECT td.id_detalle, t.folio, t.nombre_paciente, e.nombre_estudio, e.rama_estudio, u.nombre AS asignado_a, td.estatus "
-					+ "FROM ticket_detalles td "
+				
+				sqlObtenerEstudios = "SELECT td.id_detalle, t.folio, t.nombre_paciente, e.nombre_estudio, e.rama_estudio, u.nombre AS asignado_a, td.estatus "
+					+ "FROM ticket_detalles td "// El admin escribió la CURP de alguien
 					+ "INNER JOIN tickets t ON td.id_ticket = t.id_ticket "
 					+ "INNER JOIN estudios e ON td.id_estudio = e.id_estudio "
 					+ "INNER JOIN usuarios u ON td.id_usuario = u.id_usu "
@@ -38,8 +43,8 @@ public class EstudiosPendientesDAO {
 					+ "ORDER BY t.folio DESC";
 			}
 		} else {
-			//Es un usuario . Solo ve sus propios estudios con estatus 'Pendiente'
-			sql = "SELECT td.id_detalle, t.folio, t.nombre_paciente, e.nombre_estudio, e.rama_estudio, u.nombre AS asignado_a, td.estatus "
+			
+			sqlObtenerEstudios = "SELECT td.id_detalle, t.folio, t.nombre_paciente, e.nombre_estudio, e.rama_estudio, u.nombre AS asignado_a, td.estatus "//Es un usuario
 				+ "FROM ticket_detalles td "
 				+ "INNER JOIN tickets t ON td.id_ticket = t.id_ticket "
 				+ "INNER JOIN estudios e ON td.id_estudio = e.id_estudio "
@@ -50,21 +55,21 @@ public class EstudiosPendientesDAO {
 
 		try {
 			con = Conexion.getConexion();
-			ps = con.prepareStatement(sql);
+			ps = con.prepareStatement(sqlObtenerEstudios);
 
 			if (usuarioLogueado.equalsIgnoreCase("admin")) {
 				if (terminoBusqueda != null && !terminoBusqueda.trim().isEmpty() && !terminoBusqueda.equalsIgnoreCase("admin")) {
 					ps.setString(1, terminoBusqueda);
 				}
 			} else {
-				// El usuario mortal busca por su propia CURP
-				ps.setString(1, usuarioLogueado);
+				
+				ps.setString(1, usuarioLogueado);// El usuario busca por su propia CURP
 			}
 
 			rs = ps.executeQuery();
 
 			while (rs.next()) {
-				String[] fila = new String[7]; // Cambiamos a 7 columnas para meter el Estatus al final
+				String[] fila = new String[7]; 
 				fila[0] = String.valueOf(rs.getInt("id_detalle"));
 				fila[1] = rs.getString("folio");
 				fila[2] = rs.getString("nombre_paciente");
@@ -96,19 +101,18 @@ public class EstudiosPendientesDAO {
 	}
 
 	public boolean actualizarEstatusConObservaciones(int idDetalle, String observaciones) {
-		Connection con = null;
-		PreparedStatement ps = null;
-		boolean exito = false;
+		
+		 exito = false;
 
-		String sql = "UPDATE ticket_detalles SET estatus = 'Realizado', observaciones = ? WHERE id_detalle = ?";
+		sqlActualizaEstatus = "UPDATE ticket_detalles SET estatus = 'Realizado', observaciones = ? WHERE id_detalle = ?";
 
 		try {
 			con = Conexion.getConexion();
-			ps = con.prepareStatement(sql);
+			ps = con.prepareStatement(sqlActualizaEstatus);
 			ps.setString(1, observaciones);
 			ps.setInt(2, idDetalle);
 
-			int filas = ps.executeUpdate();
+			 filas = ps.executeUpdate();
 			if (filas > 0) {
 				exito = true;
 			}

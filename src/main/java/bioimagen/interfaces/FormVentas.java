@@ -1,5 +1,13 @@
 package bioimagen.interfaces;
 
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.view.JasperViewer;
+import java.util.HashMap;
+import java.util.Map;
+import java.sql.Connection;
 import bioimagen.controlador.TicketDAO;
 import java.util.List;
 import bioimagen.controlador.EstudioDAO;
@@ -275,7 +283,6 @@ public class FormVentas extends javax.swing.JInternalFrame {
 
 		String ramaSeleccionada = cmbRamas.getSelectedItem().toString();
 
-		// Si vuelve a poner el indicador por defecto, limpiamos el combo de estudios
 		if (ramaSeleccionada.equals("- Seleccionar Rama -")) {
 			cmbEstudios.removeAllItems();
 			cmbEstudios.addItem("- Selecciona una Rama primero -");
@@ -285,32 +292,23 @@ public class FormVentas extends javax.swing.JInternalFrame {
 		// Limpiamos los estudios viejos para cargar los nuevos
 		cmbEstudios.removeAllItems();
 
-		// Traemos todos los estudios usando el EstudioDAO que ya tenías hecho
 		EstudioDAO estudioDao = new EstudioDAO();
 		List<Estudio> todosLosEstudios = estudioDao.listarEstudios();
 
 		int contadorFiltrados = 0;
 		for (Estudio est : todosLosEstudios) {
-			// Si el estudio pertenece a la rama que seleccionó el usuario, lo agregamos
 			if (est.getRamaEstudio().equalsIgnoreCase(ramaSeleccionada)) {
 
-				// =========================================================================
-				// NUEVO: Validamos si el código fijo viene vacío o nulo desde la base de datos
-				// =========================================================================
 				String codFijo = est.getCodigoFijo();
 				if (codFijo == null || codFijo.trim().isEmpty()) {
 					codFijo = "NORMAL";
 				}
 
-				// =========================================================================
-				// MODIFICADO: Agregamos el cuarto pedazo " - " + codFijo al final de la cadena
-				// =========================================================================
 				cmbEstudios.addItem(est.getIdEstudio() + " - " + est.getNombreEstudio() + " - $" + est.getCostoEstudio() + " - " + codFijo);
 				contadorFiltrados++;
 			}
 		}
 
-		// Si no hay estudios registrados en esa rama en tu BD
 		if (contadorFiltrados == 0) {
 			cmbEstudios.addItem("- No hay estudios en esta rama -");
 		}
@@ -332,20 +330,16 @@ public class FormVentas extends javax.swing.JInternalFrame {
 			return;
 		}
 
-		// =========================================================================
-		// MODIFICADO: Ahora dividimos la cadena del estudio en 4 partes posibles
-		// =========================================================================
 		String[] datosEstudio = cmbEstudios.getSelectedItem().toString().split(" - ");
 		String idEstudio = datosEstudio[0];
 		String nombreEstudio = datosEstudio[1];
 		String precioEstudio = datosEstudio[2].replace("$", ""); // Le quitamos el signo de pesos
 
-		// Si la lista tiene el 4to elemento (índice 3), extraemos el código fijo. Si no, va vacío.
 		String codigoFijo = "";
 		if (datosEstudio.length >= 4) {
 			codigoFijo = datosEstudio[3].trim();
 			if (codigoFijo.equalsIgnoreCase("NORMAL")) {
-				codigoFijo = ""; // Si le pusiste la etiqueta "NORMAL", la limpiamos para Java
+				codigoFijo = ""; //con la etiqueta "NORMAL" limpiamos para el nuevo codigo 
 			}
 		}
 
@@ -364,20 +358,15 @@ public class FormVentas extends javax.swing.JInternalFrame {
 			}
 		}
 
-		// =========================================================================
-		// MODIFICADO: Expandimos el array a 7 elementos para meter el código fijo
-		// =========================================================================
 		Object[] nuevaFila = new Object[7];
-		// =========================================================================
-		// CORREGIDO: Alineamos el arreglo con los títulos reales de tu tabla
-		// =========================================================================
+
 		nuevaFila[0] = idEstudio;       // Columna 0: ID Estudio
 		nuevaFila[1] = nombreEstudio;   // Columna 1: Estudio
 		nuevaFila[2] = ramaEstudio;     // Columna 2: Rama
 		nuevaFila[3] = precioEstudio;   // Columna 3: Precio ($)
 		nuevaFila[4] = idUsuario;       // Columna 4: ID Atiende
-		nuevaFila[5] = nombreUsuario;   // Columna 5: Personal que Atiende (¡Ya se verá aquí!)
-		nuevaFila[6] = codigoFijo;      // Columna 6: Código Fijo (Se guarda al final de forma segura)
+		nuevaFila[5] = nombreUsuario;   // Columna 5: Personal que Atiende 
+		nuevaFila[6] = codigoFijo;      // Columna 6: Código Fijo
 
 		modelo.addRow(nuevaFila);
 
@@ -386,7 +375,6 @@ public class FormVentas extends javax.swing.JInternalFrame {
 
         }//GEN-LAST:event_btnAgregarEstudioActionPerformed
 
-	// Pégalo aquí, libre, abajo de tus otros métodos:
 	public String generarCodigoEstudio(String nombreEstudio) {
 		StringBuilder iniciales = new StringBuilder();
 		String[] palabras = nombreEstudio.split(" ");
@@ -408,7 +396,6 @@ public class FormVentas extends javax.swing.JInternalFrame {
 
 		DefaultTableModel modelo = (DefaultTableModel) tblCarrito.getModel();
 
-		// 1. Validaciones básicas de seguridad (Quitamos la del CURP)
 		if (txtNombrePaciente.getText().trim().isEmpty()) {
 			JOptionPane.showMessageDialog(this, "Por favor, ingresa el nombre del paciente.", "Campos incompletos", JOptionPane.WARNING_MESSAGE);
 			return;
@@ -430,7 +417,6 @@ public class FormVentas extends javax.swing.JInternalFrame {
 			return;
 		}
 
-		// 2. MODIFICACIÓN CURP OPCIONAL: Si ponen algo, validamos los 18 caracteres. Si no, pasa como vacío.
 		String curpTexto = txtCurp.getText().trim().toUpperCase();
 		if (!curpTexto.isEmpty() && curpTexto.length() != 18) {
 			JOptionPane.showMessageDialog(this, "Si ingresas una CURP, debe tener exactamente 18 caracteres.", "Formato Incorrecto", JOptionPane.WARNING_MESSAGE);
@@ -439,7 +425,7 @@ public class FormVentas extends javax.swing.JInternalFrame {
 		ticket.setCurp(curpTexto); // Se guarda (ya sea la CURP o un texto vacío "")
 
 		try {
-			// OJO: Ya no le ponemos "TEMP". Lo dejamos en blanco porque el DAO calculará el real (ej: FOLIO-00001)
+
 			ticket.setFolio("");
 			ticket.setNombrePaciente(txtNombrePaciente.getText().trim());
 			ticket.setFechaHoy(jdFechaHoy.getDate());
@@ -447,30 +433,26 @@ public class FormVentas extends javax.swing.JInternalFrame {
 			ticket.setPesoPaciente(Integer.parseInt(txtPeso.getText().trim()));
 			ticket.setDoctorRemitente(txtDoctorRemitente.getText().trim());
 
-			// Jalamos el método de pago del combobox
 			String metodoPago = cmbMetodoPago.getSelectedItem().toString();
 			ticket.setMetodoPago(metodoPago);
 
-			// Extraemos el total acumulado que tiene la tabla
 			double totalVenta = 0.0;
 			for (int i = 0; i < modelo.getRowCount(); i++) {
 				totalVenta += Double.parseDouble(modelo.getValueAt(i, 3).toString());
 			}
 			ticket.setTotalPagar(totalVenta);
 
-			// Llenamos la lista de detalles recorriendo la tabla
 			java.util.List<bioimagen.modelo.TicketDetalle> listaDetalles = new java.util.ArrayList<>();
 
 			for (int i = 0; i < modelo.getRowCount(); i++) {
 				bioimagen.modelo.TicketDetalle detalle = new bioimagen.modelo.TicketDetalle();
 
 				detalle.setIdEstudio(Integer.parseInt(modelo.getValueAt(i, 0).toString()));
-				detalle.setIdUsuario(Integer.parseInt(modelo.getValueAt(i, 4).toString())); // <-- Columna 4: idUsuario
+				detalle.setIdUsuario(Integer.parseInt(modelo.getValueAt(i, 4).toString()));
 				detalle.setPrecioCongelado(Double.parseDouble(modelo.getValueAt(i, 3).toString()));
 
 				String nombreEstudio = modelo.getValueAt(i, 1).toString();
 
-				// Extraemos de la columna 5 el código fijo que inyectamos en el botón de agregar
 				Object valorCodigoFijo = modelo.getValueAt(i, 6);
 				String codigoFijo = (valorCodigoFijo != null) ? valorCodigoFijo.toString().trim() : "";
 
@@ -486,33 +468,36 @@ public class FormVentas extends javax.swing.JInternalFrame {
 			}
 			ticket.setDetalles(listaDetalles);
 
-			// Mandamos a guardar a SQL Server a través del DAO
 			bioimagen.controlador.TicketDAO ticketDao = new bioimagen.controlador.TicketDAO();
 
 			if (ticketDao.guardarVenta(ticket)) {
-				// =========================================================================
-				// ¡AQUÍ ESTÁ LA MAGIA! Como el DAO modificó el objeto, ticket.getFolio() 
-				// ya traerá el folio real consecutivo calculado (ej: FOLIO-00001)
-				// =========================================================================
-				String mensajeTicket = "====================================\n"
-					+ "          CLÍNICA BIOIMAGEN         \n"
-					+ "====================================\n"
-					+ " FOLIO DE PAGO: " + ticket.getFolio() + "\n" // <-- Mostrará el consecutivo real
-					+ " Paciente: " + ticket.getNombrePaciente() + "\n"
-					+ " Método de Pago: " + ticket.getMetodoPago() + "\n"
-					+ " Total Estudios: " + modelo.getRowCount() + "\n"
-					+ "====================================\n"
-					+ " TOTAL A PAGAR: $" + String.format("%.2f", totalVenta) + "\n"
-					+ "====================================\n"
-					+ "¡Venta registrada con éxito en el sistema!";
 
-				JOptionPane.showMessageDialog(this, mensajeTicket, "Ticket de Venta", JOptionPane.INFORMATION_MESSAGE);
+				int idTicketActual = ticketDao.obtenerUltimoIdTicket();
 
-				// Limpiamos todo el formulario para la siguiente venta
+				try {
+					java.sql.Connection con = bioimagen.conexion.Conexion.getConexion();
+					String rutaReporte = "src/main/resources/reportes/BioImagen.jrxml";
+
+					net.sf.jasperreports.engine.JasperReport jasperReport = net.sf.jasperreports.engine.JasperCompileManager.compileReport(rutaReporte);
+					java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+
+					// Le mandamos el ID real de esta venta a Jasper
+					parametros.put("PARAM_ID_TICKET", idTicketActual);
+
+					net.sf.jasperreports.engine.JasperPrint jasperPrint = net.sf.jasperreports.engine.JasperFillManager.fillReport(jasperReport, parametros, con);
+
+					net.sf.jasperreports.view.JasperViewer viewer = new net.sf.jasperreports.view.JasperViewer(jasperPrint, false);
+					viewer.setTitle("Vista Previa del Recibo");
+					viewer.setVisible(true);
+
+				} catch (Exception e) {
+					javax.swing.JOptionPane.showMessageDialog(this, "Error al generar el PDF: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+				}
+
 				limpiarFormularioVenta();
 
 			} else {
-				JOptionPane.showMessageDialog(this, "Hubo un error al procesar la transacción en la base de datos.", "Error de Guardado", JOptionPane.ERROR_MESSAGE);
+				javax.swing.JOptionPane.showMessageDialog(this, "Error al guardar la venta en la base de datos.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
 			}
 
 		} catch (NumberFormatException e) {

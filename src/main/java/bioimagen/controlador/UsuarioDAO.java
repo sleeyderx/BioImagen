@@ -14,12 +14,7 @@ public class UsuarioDAO {
         ResultSet rs = null;
         Usuario user = null;
 	String sql;
-    /**
-     * Método para validar las credenciales en el login
-     * @param curpUsuario El CURP digitado por la trabajadora
-     * @param password El password digitado
-     * @return Un objeto Usuario si es correcto, o null si las credenciales fallan
-     */
+   
     public Usuario login(String curpUsuario, String password) {
         sql = "SELECT id_usu, nombre, usuario, cargo FROM usuarios WHERE usuario = ? AND password = ?";
 

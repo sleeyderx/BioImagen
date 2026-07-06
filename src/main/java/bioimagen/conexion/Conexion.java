@@ -9,7 +9,7 @@ public class Conexion {
 	
 	private static final String URL = "jdbc:sqlserver://localhost\\SQLEXPRESS;"
         + "databaseName=BioImagen;"
-        + "user=sa;"
+        + "user=sa;"//usuario del servidor
         + "password=Angelito123;" //la contrasena del sas en el servidor  
         + "encrypt=true;"
         + "trustServerCertificate=true;";

@@ -11,20 +11,20 @@ import java.util.List;
 
 public class EstudioDAO {
 
-	String cadenaSqlConsulta;
-	String sqlInsertarPrecio;
-	String sqlInsertarEst;
-	Connection con = null;
-	PreparedStatement ps = null;
-	ResultSet rs = null;
-	boolean actualizado = false;
-	boolean insertado;
+	private String cadenaSqlConsulta;
+	private String sqlInsertarPrecio;
+	private String sqlInsertarEst;
+	private Connection con = null;
+	private PreparedStatement ps = null;
+	private ResultSet rs = null;
+	private boolean actualizado = false;
+	private boolean insertado;
+	private int filasAfectadas;
 
 	public List<Estudio> listarEstudios() {
 
 		List<Estudio> lista = new ArrayList<>();
 
-		// !!! MODIFICADO: Agregamos codigo_fijo al SELECT !!!
 		cadenaSqlConsulta = "SELECT id_estudio, nombre_estudio, rama_estudio, costo_estudio, codigo_fijo FROM estudios";
 
 		try {
@@ -39,11 +39,10 @@ public class EstudioDAO {
 				est.setRamaEstudio(rs.getString("rama_estudio"));
 				est.setCostoEstudio(rs.getDouble("costo_estudio"));
 
-				// !!! NUEVO: Recuperamos el código fijo de la BD !!!
 				est.setCodigoFijo(rs.getString("codigo_fijo"));
 
-				// Lo agregamos a nuestra lista
-				lista.add(est);
+				
+				lista.add(est);// Lo agregamos a nuestra lista
 			}
 
 		} catch (SQLException e) {
@@ -79,7 +78,7 @@ public class EstudioDAO {
 			ps.setDouble(1, nuevoCosto);
 			ps.setInt(2, idEstudio);
 
-			int filasAfectadas = ps.executeUpdate();
+			filasAfectadas = ps.executeUpdate();
 			if (filasAfectadas > 0) {
 				actualizado = true;
 			}
