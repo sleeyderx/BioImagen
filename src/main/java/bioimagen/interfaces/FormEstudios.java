@@ -10,6 +10,13 @@ public class FormEstudios extends javax.swing.JInternalFrame {
 
 	private int filaSeleccionada;
 	private String respuesta;
+	private int idEstudio;
+	private String nombreEstudio;
+	private int opcion;
+	private String nombre;
+	private String rama;
+	private String costoStr;
+	private double costo;
 	
 	public FormEstudios() {
 		initComponents();
@@ -57,6 +64,7 @@ public class FormEstudios extends javax.swing.JInternalFrame {
                 setMaximizable(true);
                 setResizable(true);
 
+                tblEstudios.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
                 tblEstudios.setModel(new javax.swing.table.DefaultTableModel(
                         new Object [][] {
                                 {null, null, null, null},
@@ -77,6 +85,7 @@ public class FormEstudios extends javax.swing.JInternalFrame {
 
                 getContentPane().add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
+                btnAgregarEstudio.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
                 btnAgregarEstudio.setText("Agregar Nuevo Estudio");
                 btnAgregarEstudio.addActionListener(new java.awt.event.ActionListener() {
                         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -91,7 +100,7 @@ public class FormEstudios extends javax.swing.JInternalFrame {
                         .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(53, 53, 53)
                                 .addComponent(btnAgregarEstudio)
-                                .addContainerGap(625, Short.MAX_VALUE))
+                                .addContainerGap(605, Short.MAX_VALUE))
                 );
                 jPanel1Layout.setVerticalGroup(
                         jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -108,14 +117,14 @@ public class FormEstudios extends javax.swing.JInternalFrame {
 
         private void tblEstudiosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblEstudiosMouseClicked
 
-		if (evt.getClickCount() == 2) {// Detectamos si el usuario hizo DOBLE CLIC (2 clicks seguidos)
+		if (evt.getClickCount() == 2) {// Detectamos si el usuario hizo doble click 
 			 filaSeleccionada = tblEstudios.getSelectedRow();
 
 			if (filaSeleccionada != -1) {
 				//Extraemos los datos de la fila seleccionada
 				//Convertimos el ID a Entero (está en la columna 0)
-				int idEstudio = Integer.parseInt(tblEstudios.getValueAt(filaSeleccionada, 0).toString());
-				String nombreEstudio = tblEstudios.getValueAt(filaSeleccionada, 1).toString();
+				 idEstudio = Integer.parseInt(tblEstudios.getValueAt(filaSeleccionada, 0).toString());
+				 nombreEstudio = tblEstudios.getValueAt(filaSeleccionada, 1).toString();
 
 				//Lanzamos la ventanita emergente para pedir el nuevo precio
 				 respuesta = JOptionPane.showInputDialog(this,
@@ -165,13 +174,13 @@ public class FormEstudios extends javax.swing.JInternalFrame {
 		panelFormulario.add(new javax.swing.JLabel("Costo Inicial ($):"));
 		panelFormulario.add(txtCosto);
 
-		int opcion = JOptionPane.showConfirmDialog(this, panelFormulario,
+		opcion = JOptionPane.showConfirmDialog(this, panelFormulario,
 			"Registrar Nuevo Estudio Médico", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
 
 		if (opcion == JOptionPane.OK_OPTION) {
-			String nombre = txtNombre.getText().trim();
-			String rama = cmbRama.getSelectedItem().toString();
-			String costoStr = txtCosto.getText().trim();
+			 nombre = txtNombre.getText().trim();
+			 rama = cmbRama.getSelectedItem().toString();
+			 costoStr = txtCosto.getText().trim();
 
 			if (nombre.isEmpty() || costoStr.isEmpty()) {
 				JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios.", "Campos incompletos", JOptionPane.WARNING_MESSAGE);
@@ -184,7 +193,7 @@ public class FormEstudios extends javax.swing.JInternalFrame {
 			}
 
 			try {
-				double costo = Double.parseDouble(costoStr);
+				 costo = Double.parseDouble(costoStr);
 
 				if (costo <= 0) {
 					JOptionPane.showMessageDialog(this, "El costo inicial debe ser un precio estrictamente mayor a $0.00.", "Error de precio", JOptionPane.ERROR_MESSAGE);

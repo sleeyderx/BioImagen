@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 6.20.1  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" orientation="Landscape" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isIgnorePagination="true" uuid="1d15d475-b60e-4d07-baac-fdb6fc569141">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" printOrder="Horizontal" pageWidth="612" pageHeight="792" columnWidth="592" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" isIgnorePagination="true" uuid="1d15d475-b60e-4d07-baac-fdb6fc569141">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BioImagen"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<parameter name="PARAM_ID_TICKET" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[SELECT 
@@ -82,7 +73,7 @@ WHERE d.id_ticket = $P{PARAM_ID_TICKET}]]>
 	<title>
 		<band height="193" splitType="Stretch">
 			<staticText>
-				<reportElement x="390" y="0" width="160" height="50" uuid="29e3b076-f82f-415f-883e-292dc2d53a62"/>
+				<reportElement x="330" y="0" width="160" height="50" uuid="29e3b076-f82f-415f-883e-292dc2d53a62"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Berlin Sans FB Demi" size="25"/>
 				</textElement>
@@ -94,38 +85,38 @@ WHERE d.id_ticket = $P{PARAM_ID_TICKET}]]>
 				<textFieldExpression><![CDATA[$F{folio}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="140" width="130" height="20" uuid="44d72238-02a2-4a9e-91cd-b3b19364108c"/>
+				<reportElement x="10" y="140" width="130" height="20" uuid="44d72238-02a2-4a9e-91cd-b3b19364108c"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<text><![CDATA[Nombre del Paciente: ]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="130" y="140" width="110" height="20" uuid="9d10b4ba-9865-4280-9358-e098adc1c381"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<reportElement x="140" y="140" width="290" height="20" uuid="9d10b4ba-9865-4280-9358-e098adc1c381"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{nombre_paciente}]]></textFieldExpression>
 			</textField>
 			<image>
-				<reportElement x="0" y="0" width="389" height="99" uuid="0ce2b480-ee63-4b89-bc4b-f0b0798ee7b9"/>
-				<imageExpression><![CDATA["C:/Users/angel/OneDrive/Documentos/NetBeansProjects/BioImagen/src/main/resources/reportes/BioReporte1.png"]]></imageExpression>
+				<reportElement x="0" y="0" width="329" height="99" uuid="0ce2b480-ee63-4b89-bc4b-f0b0798ee7b9"/>
+				<imageExpression><![CDATA["C:/REPORTES/BioReporte1.png"]]></imageExpression>
 			</image>
 			<image>
-				<reportElement x="0" y="110" width="460" height="29" uuid="f9c4a373-879e-4e1f-a5d2-016c5162682f"/>
-				<imageExpression><![CDATA["C:/Users/angel/OneDrive/Documentos/NetBeansProjects/BioImagen/src/main/resources/reportes/BioReporte2.png"]]></imageExpression>
+				<reportElement x="9" y="111" width="460" height="29" uuid="f9c4a373-879e-4e1f-a5d2-016c5162682f"/>
+				<imageExpression><![CDATA["C:/REPORTES/BioReporte2.png"]]></imageExpression>
 			</image>
 			<line>
 				<reportElement x="0" y="183" width="550" height="1" uuid="7e84039e-2404-4f38-b0c1-e62a05f1be7a"/>
 			</line>
 			<staticText>
-				<reportElement x="0" y="160" width="100" height="16" uuid="361352af-cd46-4594-b772-207331ffb34a"/>
+				<reportElement x="10" y="160" width="100" height="16" uuid="361352af-cd46-4594-b772-207331ffb34a"/>
 				<textElement textAlignment="Left"/>
 				<text><![CDATA[Edad del Paciente:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="100" y="161" width="30" height="14" uuid="9fe90620-b489-46fb-853b-00afb4912744"/>
+				<reportElement x="110" y="161" width="30" height="14" uuid="9fe90620-b489-46fb-853b-00afb4912744"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{edad_paciente}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="130" y="161" width="30" height="14" uuid="4c6ce698-bfed-4798-830f-c6c4fee9c570"/>
+				<reportElement x="140" y="161" width="30" height="14" uuid="4c6ce698-bfed-4798-830f-c6c4fee9c570"/>
 				<text><![CDATA[años]]></text>
 			</staticText>
 		</band>
@@ -177,17 +168,17 @@ WHERE d.id_ticket = $P{PARAM_ID_TICKET}]]>
 	<summary>
 		<band height="58" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="14" width="100" height="20" uuid="db8719c2-d93d-426b-a472-75baaf0a6729"/>
+				<reportElement x="9" y="14" width="100" height="20" uuid="db8719c2-d93d-426b-a472-75baaf0a6729"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<text><![CDATA[Medico Remitente:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="34" width="100" height="16" uuid="bed184e5-3a5f-4ada-b5e1-c6bbfb9f2fd3"/>
+				<reportElement x="9" y="34" width="100" height="16" uuid="bed184e5-3a5f-4ada-b5e1-c6bbfb9f2fd3"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<text><![CDATA[Atendio:]]></text>
+				<text><![CDATA[Atendido por:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="0" width="100" height="14" uuid="87ecc5fa-3f9f-4871-9d32-49fe31a4ab22"/>
+				<reportElement x="10" y="0" width="100" height="14" uuid="87ecc5fa-3f9f-4871-9d32-49fe31a4ab22"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<text><![CDATA[Fecha:]]></text>
 			</staticText>
@@ -199,17 +190,17 @@ WHERE d.id_ticket = $P{PARAM_ID_TICKET}]]>
 				<text><![CDATA[Precio Total:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="100" y="14" width="100" height="20" uuid="f27d776b-b0c5-4500-ba4d-81a13bbfb3ee"/>
+				<reportElement x="110" y="14" width="100" height="20" uuid="f27d776b-b0c5-4500-ba4d-81a13bbfb3ee"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{doctor_remitente}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="100" y="34" width="100" height="16" uuid="6f2d5938-aa29-4958-96bc-eb6136070346"/>
+				<reportElement x="110" y="34" width="240" height="16" uuid="6f2d5938-aa29-4958-96bc-eb6136070346"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{medico_asignado}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMM d, yyyy">
-				<reportElement x="100" y="0" width="100" height="14" uuid="4eaf6eb4-8606-4085-95d3-0d13e2194d3e"/>
+				<reportElement x="110" y="0" width="100" height="14" uuid="4eaf6eb4-8606-4085-95d3-0d13e2194d3e"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{fecha_hoy}]]></textFieldExpression>
 			</textField>

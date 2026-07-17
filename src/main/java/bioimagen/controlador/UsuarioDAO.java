@@ -9,29 +9,27 @@ import java.sql.SQLException;
 
 public class UsuarioDAO {
 
-	Connection con = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-        Usuario user = null;
-	String sql;
+	private Connection con = null;
+        private PreparedStatement ps = null;
+        private ResultSet rs = null;
+        private Usuario user = null;
+	private String sqlUsuarios;
    
     public Usuario login(String curpUsuario, String password) {
-        sql = "SELECT id_usu, nombre, usuario, cargo FROM usuarios WHERE usuario = ? AND password = ?";
+        sqlUsuarios = "SELECT id_usu, nombre, usuario, cargo FROM usuarios WHERE usuario = ? AND password = ?";
 
         try {
-            //Obtenemos tu conexión exitosa
             con = Conexion.getConexion();
             
-            //Preparamos la consulta para evitar Inyección SQL
-            ps = con.prepareStatement(sql);
+            
+            ps = con.prepareStatement(sqlUsuarios);
             ps.setString(1, curpUsuario);
             ps.setString(2, password);
 
-            // Ejecutamos
-            rs = ps.executeQuery();
+            rs = ps.executeQuery();// Ejecutamos
 
-            //Si encontró coincidencia, llenamos el objeto Usuario
-            if (rs.next()) {
+            
+            if (rs.next()) {//Si encontró coincidencia, llenamos el objeto Usuario
                 user = new Usuario();
                 user.setIdUsu(rs.getInt("id_usu"));
                 user.setNombre(rs.getString("nombre"));
@@ -43,8 +41,8 @@ public class UsuarioDAO {
             System.out.println("Error grave en el login dentro de UsuarioDAO:");
             e.printStackTrace();
         } finally {
-            //Cerramos los flujos de datos abiertos
-            try {
+
+            try {//Cerramos los flujos de datos abiertos
                 if (rs != null) rs.close();
                 if (ps != null) ps.close();
                 if (con != null) con.close();

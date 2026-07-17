@@ -20,6 +20,8 @@ public class EstudioDAO {
 	private boolean actualizado = false;
 	private boolean insertado;
 	private int filasAfectadas;
+	
+
 
 	public List<Estudio> listarEstudios() {
 
@@ -34,6 +36,7 @@ public class EstudioDAO {
 
 			while (rs.next()) { // Recorremos todas las filas que devolvió SQL Server
 				Estudio est = new Estudio();
+
 				est.setIdEstudio(rs.getInt("id_estudio"));
 				est.setNombreEstudio(rs.getString("nombre_estudio"));
 				est.setRamaEstudio(rs.getString("rama_estudio"));
@@ -115,7 +118,7 @@ public class EstudioDAO {
 			ps.setString(2, est.getRamaEstudio());
 			ps.setDouble(3, est.getCostoEstudio());
 
-			int filasAfectadas = ps.executeUpdate();
+			filasAfectadas = ps.executeUpdate();
 			if (filasAfectadas > 0) {
 				insertado = true;
 			}

@@ -1,13 +1,23 @@
 package bioimagen.interfaces;
 
+import bioimagen.modelo.Sesion;
+
 public class MenuPrincipal extends javax.swing.JFrame {
 
-	boolean estaAbierta;
+	private boolean estaAbierta;
+	private int x, y;
 
 	public MenuPrincipal() {
 		initComponents();
 		setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
 		setLocationRelativeTo(null);
+
+		if (!Sesion.getCargo().equalsIgnoreCase("Administrador")) {
+        
+        btnVentanaEstudios.setEnabled(false);
+        btnVentanaConsentrado.setEnabled(false);
+	btnVentanaPacientes.setEnabled(false);
+		}
 	}
 
 	@SuppressWarnings("unchecked")
@@ -17,15 +27,15 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 desktopEscritorio = new javax.swing.JDesktopPane();
                 jLabel1 = new javax.swing.JLabel();
                 menuBarSuperior = new javax.swing.JMenuBar();
-                jMenu1 = new javax.swing.JMenu();
+                btnVentanaEstudios = new javax.swing.JMenu();
                 jMenuItem1 = new javax.swing.JMenuItem();
                 jMenu2 = new javax.swing.JMenu();
                 jMenuItem2 = new javax.swing.JMenuItem();
                 jMenu3 = new javax.swing.JMenu();
                 jMenuItem3 = new javax.swing.JMenuItem();
-                jMenu4 = new javax.swing.JMenu();
+                btnVentanaPacientes = new javax.swing.JMenu();
                 jMenuItem4 = new javax.swing.JMenuItem();
-                btnConsentrado = new javax.swing.JMenu();
+                btnVentanaConsentrado = new javax.swing.JMenu();
                 jMenuItem5 = new javax.swing.JMenuItem();
 
                 setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -33,7 +43,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 desktopEscritorio.setBackground(new java.awt.Color(255, 255, 255));
 
                 jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-                jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\angel\\OneDrive\\Documentos\\NetBeansProjects\\BioImagen\\src\\main\\java\\bioimagen\\imagenes\\bioimagen.jpg")); // NOI18N
+                jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/bioimagen.jpg"))); // NOI18N
 
                 desktopEscritorio.setLayer(jLabel1, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
@@ -50,7 +60,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
                 getContentPane().add(desktopEscritorio, java.awt.BorderLayout.CENTER);
 
-                jMenu1.setText("Estudios");
+                btnVentanaEstudios.setText("Estudios");
 
                 jMenuItem1.setText("Todos los estudios");
                 jMenuItem1.addActionListener(new java.awt.event.ActionListener() {
@@ -58,9 +68,9 @@ public class MenuPrincipal extends javax.swing.JFrame {
                                 jMenuItem1ActionPerformed(evt);
                         }
                 });
-                jMenu1.add(jMenuItem1);
+                btnVentanaEstudios.add(jMenuItem1);
 
-                menuBarSuperior.add(jMenu1);
+                menuBarSuperior.add(btnVentanaEstudios);
 
                 jMenu2.setText("Solicitudes");
                 jMenu2.addActionListener(new java.awt.event.ActionListener() {
@@ -91,7 +101,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
                 menuBarSuperior.add(jMenu3);
 
-                jMenu4.setText("Pacientes");
+                btnVentanaPacientes.setText("Pacientes");
 
                 jMenuItem4.setText("Historial de Pacientes");
                 jMenuItem4.addActionListener(new java.awt.event.ActionListener() {
@@ -99,11 +109,11 @@ public class MenuPrincipal extends javax.swing.JFrame {
                                 jMenuItem4ActionPerformed(evt);
                         }
                 });
-                jMenu4.add(jMenuItem4);
+                btnVentanaPacientes.add(jMenuItem4);
 
-                menuBarSuperior.add(jMenu4);
+                menuBarSuperior.add(btnVentanaPacientes);
 
-                btnConsentrado.setText("Concentrado");
+                btnVentanaConsentrado.setText("Concentrado");
 
                 jMenuItem5.setText("Historial concentrado");
                 jMenuItem5.addActionListener(new java.awt.event.ActionListener() {
@@ -111,9 +121,9 @@ public class MenuPrincipal extends javax.swing.JFrame {
                                 jMenuItem5ActionPerformed(evt);
                         }
                 });
-                btnConsentrado.add(jMenuItem5);
+                btnVentanaConsentrado.add(jMenuItem5);
 
-                menuBarSuperior.add(btnConsentrado);
+                menuBarSuperior.add(btnVentanaConsentrado);
 
                 setJMenuBar(menuBarSuperior);
 
@@ -142,8 +152,8 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
 			ventanaHija.setSize(600, 450);
 
-			int x = (desktopEscritorio.getWidth() - ventanaHija.getWidth()) / 2;
-			int y = (desktopEscritorio.getHeight() - ventanaHija.getHeight()) / 2;
+			 x = (desktopEscritorio.getWidth() - ventanaHija.getWidth()) / 2;
+			 y = (desktopEscritorio.getHeight() - ventanaHija.getHeight()) / 2;
 
 			ventanaHija.setLocation(x, y);
 
@@ -163,8 +173,8 @@ public class MenuPrincipal extends javax.swing.JFrame {
 		//La agregamos al contenedor principal 
 		desktopEscritorio.add(ventanaVentas);
 
-		int x = (desktopEscritorio.getWidth() - ventanaVentas.getWidth()) / 2;
-		int y = (desktopEscritorio.getHeight() - ventanaVentas.getHeight()) / 2;
+		 x = (desktopEscritorio.getWidth() - ventanaVentas.getWidth()) / 2;
+		 y = (desktopEscritorio.getHeight() - ventanaVentas.getHeight()) / 2;
 		ventanaVentas.setLocation(x, y);
 
 		ventanaVentas.setVisible(true);
@@ -176,8 +186,8 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
 		desktopEscritorio.add(ventanaPendientes);
 
-		int x = (desktopEscritorio.getWidth() - ventanaPendientes.getWidth()) / 2;
-		int y = (desktopEscritorio.getHeight() - ventanaPendientes.getHeight()) / 2;
+		x = (desktopEscritorio.getWidth() - ventanaPendientes.getWidth()) / 2;
+		y = (desktopEscritorio.getHeight() - ventanaPendientes.getHeight()) / 2;
 		ventanaPendientes.setLocation(x, y);
 
 		ventanaPendientes.setVisible(true);
@@ -189,8 +199,8 @@ public class MenuPrincipal extends javax.swing.JFrame {
 		bioimagen.interfaces.FormHistorialPaciente ventanaHistorial = new bioimagen.interfaces.FormHistorialPaciente();
 		desktopEscritorio.add(ventanaHistorial);
 
-		int x = (desktopEscritorio.getWidth() - ventanaHistorial.getWidth()) / 2;
-		int y = (desktopEscritorio.getHeight() - ventanaHistorial.getHeight()) / 2;
+		 x = (desktopEscritorio.getWidth() - ventanaHistorial.getWidth()) / 2;
+		 y = (desktopEscritorio.getHeight() - ventanaHistorial.getHeight()) / 2;
 		ventanaHistorial.setLocation(x, y);
 
 		ventanaHistorial.setVisible(true);
@@ -202,8 +212,8 @@ public class MenuPrincipal extends javax.swing.JFrame {
 			bioimagen.interfaces.FormConsentrado ventanaConsen = new bioimagen.interfaces.FormConsentrado();
 		desktopEscritorio.add(ventanaConsen);
 
-		int x = (desktopEscritorio.getWidth() - ventanaConsen.getWidth()) / 2;
-		int y = (desktopEscritorio.getHeight() - ventanaConsen.getHeight()) / 2;
+		 x = (desktopEscritorio.getWidth() - ventanaConsen.getWidth()) / 2;
+		 y = (desktopEscritorio.getHeight() - ventanaConsen.getHeight()) / 2;
 		ventanaConsen.setLocation(x, y);
 
 		ventanaConsen.setVisible(true);
@@ -211,13 +221,13 @@ public class MenuPrincipal extends javax.swing.JFrame {
         }//GEN-LAST:event_jMenuItem5ActionPerformed
 
         // Variables declaration - do not modify//GEN-BEGIN:variables
-        private javax.swing.JMenu btnConsentrado;
+        private javax.swing.JMenu btnVentanaConsentrado;
+        private javax.swing.JMenu btnVentanaEstudios;
+        private javax.swing.JMenu btnVentanaPacientes;
         private javax.swing.JDesktopPane desktopEscritorio;
         private javax.swing.JLabel jLabel1;
-        private javax.swing.JMenu jMenu1;
         private javax.swing.JMenu jMenu2;
         private javax.swing.JMenu jMenu3;
-        private javax.swing.JMenu jMenu4;
         private javax.swing.JMenuItem jMenuItem1;
         private javax.swing.JMenuItem jMenuItem2;
         private javax.swing.JMenuItem jMenuItem3;

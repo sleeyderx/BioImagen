@@ -2,22 +2,21 @@ package bioimagen;
 
 import bioimagen.interfaces.Login;
 
-//clase principal que inicia el sistema 
-public class BioImagen {
+public class BioImagen {//clase principal que inicia el sistema
 
-    public static void main(String[] args) {
-	    Login log = new Login();
-	    log.setVisible(true);
+	public static void main(String[] args) {
+		Login log = new Login();
+		log.setVisible(true);
 
-	    try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Windows".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Login.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-    }
+		try { //parte para el diseno de las ventangas tenga uno parecido al de windows
+			for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+				if ("Windows".equals(info.getName())) {
+					javax.swing.UIManager.setLookAndFeel(info.getClassName());
+					break;
+				}
+			}
+		} catch (ClassNotFoundException | InstantiationException | IllegalAccessException | javax.swing.UnsupportedLookAndFeelException ex) {
+			java.util.logging.Logger.getLogger(Login.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+		}
+	}
 }

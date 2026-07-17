@@ -16,11 +16,12 @@ public class EstudiosPendientesDAO {
 		private boolean exito;
 		private int filas;
 		private String sqlActualizaEstatus;
+		private String sqlObtenerEstudios;
 
 	public List<String[]> obtenerEstudiosFiltrados(String usuarioLogueado, String terminoBusqueda) {
 		
 		List<String[]> lista = new ArrayList<>();
-		String sqlObtenerEstudios = "";
+		sqlObtenerEstudios = "";
 
 		if (usuarioLogueado.equalsIgnoreCase("admin")) {// El usuario logueado es el ADMIN
 		

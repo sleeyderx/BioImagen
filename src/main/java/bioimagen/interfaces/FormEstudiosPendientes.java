@@ -7,11 +7,19 @@ import javax.swing.table.DefaultTableModel;
 
 public class FormEstudiosPendientes extends javax.swing.JInternalFrame {
 
+
+	private String usuarioLogueado;
+	private int filaSeleccionada;
+	private int respuesta;
+	private String observaciones;
+	private int idDetalle;
+	private String folioTicket;
+
 	public FormEstudiosPendientes() {
 		initComponents();
 		iniciarTablaEstudios();
 
-		String usuarioLogueado = bioimagen.modelo.Sesion.getUsuarioLogin();
+		 usuarioLogueado = bioimagen.modelo.Sesion.getUsuarioLogin();
 
 		txtUsuarioBusqueda.setText(usuarioLogueado);
 
@@ -66,14 +74,18 @@ public class FormEstudiosPendientes extends javax.swing.JInternalFrame {
                 jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Filtro de Estudios Pendientes"));
                 jPanel1.setLayout(new java.awt.BorderLayout());
 
+                jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
                 jLabel2.setText("Nombre de Usuario:");
 
+                btnConsultar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
                 btnConsultar.setText("Consultar");
                 btnConsultar.addActionListener(new java.awt.event.ActionListener() {
                         public void actionPerformed(java.awt.event.ActionEvent evt) {
                                 btnConsultarActionPerformed(evt);
                         }
                 });
+
+                txtUsuarioBusqueda.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
                 javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
                 jPanel2.setLayout(jPanel2Layout);
@@ -87,7 +99,7 @@ public class FormEstudiosPendientes extends javax.swing.JInternalFrame {
                                                 .addGap(75, 75, 75)
                                                 .addComponent(btnConsultar))
                                         .addComponent(jLabel2))
-                                .addContainerGap(368, Short.MAX_VALUE))
+                                .addContainerGap(360, Short.MAX_VALUE))
                 );
                 jPanel2Layout.setVerticalGroup(
                         jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -103,6 +115,7 @@ public class FormEstudiosPendientes extends javax.swing.JInternalFrame {
 
                 jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
+                tblEstudios.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
                 tblEstudios.setModel(new javax.swing.table.DefaultTableModel(
                         new Object [][] {
                                 {null, null, null, null},
@@ -118,6 +131,7 @@ public class FormEstudiosPendientes extends javax.swing.JInternalFrame {
 
                 jPanel1.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
+                btnMarcarRealizado.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
                 btnMarcarRealizado.setText("Marcar Como Realizado");
                 btnMarcarRealizado.addActionListener(new java.awt.event.ActionListener() {
                         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -132,7 +146,7 @@ public class FormEstudiosPendientes extends javax.swing.JInternalFrame {
                         .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(47, 47, 47)
                                 .addComponent(btnMarcarRealizado)
-                                .addContainerGap(550, Short.MAX_VALUE))
+                                .addContainerGap(531, Short.MAX_VALUE))
                 );
                 jPanel3Layout.setVerticalGroup(
                         jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -155,24 +169,24 @@ public class FormEstudiosPendientes extends javax.swing.JInternalFrame {
 
         private void btnMarcarRealizadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMarcarRealizadoActionPerformed
 
-		int filaSeleccionada = tblEstudios.getSelectedRow();
+		 filaSeleccionada = tblEstudios.getSelectedRow();
 
 		if (filaSeleccionada == -1) {
 			JOptionPane.showMessageDialog(this, "Por favor, selecciona de la tabla el estudio que deseas marcar como completado.", "Selecciona una fila", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 
-		int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de marcar este estudio como Realizado?", "Confirmar Acción", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+		 respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de marcar este estudio como Realizado?", "Confirmar Acción", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 
 		if (respuesta == JOptionPane.YES_OPTION) {
-			String observaciones = JOptionPane.showInputDialog(this, "Escribe una breve descripción del procedimiento (si todo salió bien, complicaciones, notas técnicas, etc.):", "Observaciones del Estudio", JOptionPane.PLAIN_MESSAGE);
+			observaciones = JOptionPane.showInputDialog(this, "Escribe una breve descripción del procedimiento (si todo salió bien, complicaciones, notas técnicas, etc.):", "Observaciones del Estudio", JOptionPane.PLAIN_MESSAGE);
 
 			if (observaciones == null) {
 				return;
 			}
 
-			int idDetalle = Integer.parseInt(tblEstudios.getValueAt(filaSeleccionada, 0).toString());
-			String folioTicket = tblEstudios.getValueAt(filaSeleccionada, 1).toString();
+			 idDetalle = Integer.parseInt(tblEstudios.getValueAt(filaSeleccionada, 0).toString());
+			 folioTicket = tblEstudios.getValueAt(filaSeleccionada, 1).toString();
 
 			EstudiosPendientesDAO dao = new EstudiosPendientesDAO();
 			if (dao.actualizarEstatusConObservaciones(idDetalle, observaciones.trim())) {

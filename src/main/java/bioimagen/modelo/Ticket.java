@@ -15,6 +15,16 @@ public class Ticket {
 	private double totalPagar;
 	private String curp;
 	private String metodoPago;
+	private int idUsuarioRegistro;
+	private String telefono;
+
+	public String getTelefono() {
+		return telefono;
+	}
+
+	public void setTelefono(String telefono) {
+		this.telefono = telefono;
+	}
 
 	// Una lista interna para amarrar todos sus estudios del "carrito" en memoria
 	private List<TicketDetalle> detalles;
@@ -110,5 +120,13 @@ public class Ticket {
 
 	public String getMetodoPago() {
 		return this.metodoPago;
+	}
+
+	public int getIdUsuarioRegistro() {
+		return idUsuarioRegistro;
+	}
+
+	public void setIdUsuarioRegistro(int idUsuarioRegistro) {
+		this.idUsuarioRegistro = idUsuarioRegistro;
 	}
 }

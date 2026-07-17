@@ -6,6 +6,9 @@ import java.sql.*;
 
 public class FormHistorialPaciente extends javax.swing.JInternalFrame {
 
+	private String criterio;
+	private String sqlHistorialPaciente;
+
 	public FormHistorialPaciente() {
 		initComponents();
 		iniciarTabla();
@@ -23,6 +26,7 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
 		modelo.addColumn("Paciente");
 		modelo.addColumn("Estudio");
 		modelo.addColumn("Codigo");
+		modelo.addColumn("Doctor que atendio");
 		modelo.addColumn("Estatus");
 		modelo.addColumn("Observaciones");
 		tblHistorial.setModel(modelo);
@@ -44,8 +48,12 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
                 setMaximizable(true);
                 setResizable(true);
 
+                jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
                 jLabel1.setText("Ingresa el CURP o Nombre del Paciente:");
 
+                txtBusqueda.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+                tblHistorial.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
                 tblHistorial.setModel(new javax.swing.table.DefaultTableModel(
                         new Object [][] {
                                 {null, null, null, null},
@@ -59,6 +67,7 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
                 ));
                 jScrollPane1.setViewportView(tblHistorial);
 
+                btnHistorial.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
                 btnHistorial.setText("Consultar Historial");
                 btnHistorial.addActionListener(new java.awt.event.ActionListener() {
                         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -72,10 +81,10 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
                         jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(17, 17, 17)
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(33, 33, 33)
+                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(54, 54, 54)
                                 .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(99, 99, 99)
+                                .addGap(38, 38, 38)
                                 .addComponent(btnHistorial)
                                 .addContainerGap(120, Short.MAX_VALUE))
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
@@ -99,7 +108,7 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
 
         private void btnHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistorialActionPerformed
 
-		String criterio = txtBusqueda.getText().trim();
+		criterio = txtBusqueda.getText().trim();
 
 		if (criterio.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "Por favor, ingresa el Nombre o la CURP del paciente.", "Campo vacío", JOptionPane.WARNING_MESSAGE);
@@ -114,37 +123,41 @@ public class FormHistorialPaciente extends javax.swing.JInternalFrame {
 		};
 		modelo.addColumn("Folio");
 		modelo.addColumn("Fecha");
-		modelo.addColumn("Paciente"); 
+		modelo.addColumn("Paciente");
 		modelo.addColumn("Estudio");
 		modelo.addColumn("Código");
+		modelo.addColumn("Doctor que atendio");
 		modelo.addColumn("Estatus");
 		modelo.addColumn("Observaciones");
 		tblHistorial.setModel(modelo);
 
-		String sql = "SELECT t.folio, t.fecha_hoy, t.nombre_paciente, e.nombre_estudio, td.codigo_estudio, td.estatus, td.observaciones "
+		sqlHistorialPaciente = "SELECT t.folio, t.fecha_hoy, t.nombre_paciente, e.nombre_estudio, "
+			+ "td.codigo_estudio, td.estatus, td.observaciones, u.nombre AS nombre_doctor " //  Jalamos el nombre del doctor con un alias
 			+ "FROM tickets t "
 			+ "INNER JOIN ticket_detalles td ON t.id_ticket = td.id_ticket "
 			+ "INNER JOIN estudios e ON td.id_estudio = e.id_estudio "
+			+ "INNER JOIN usuarios u ON td.id_usuario = u.id_usu " //  Conectamos ticket_detalles con usuarios
 			+ "WHERE t.curp = ? OR t.nombre_paciente LIKE ? "
 			+ "ORDER BY t.fecha_hoy DESC";
 
-		try (Connection con = bioimagen.conexion.Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+		try (Connection con = bioimagen.conexion.Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sqlHistorialPaciente)) {
 
 			ps.setString(1, criterio); // Para la comparación exacta de la CURP
 			ps.setString(2, "%" + criterio + "%"); // Para buscar el nombre en cualquier parte del texto
 
 			try (ResultSet rs = ps.executeQuery()) {
 				while (rs.next()) {
-					Object[] fila = new Object[7];
+					Object[] fila = new Object[8];
 					fila[0] = rs.getString("folio");
 					fila[1] = rs.getString("fecha_hoy");
 					fila[2] = rs.getString("nombre_paciente");
 					fila[3] = rs.getString("nombre_estudio");
 					fila[4] = rs.getString("codigo_estudio");
-					fila[5] = rs.getString("estatus");
+					fila[5] = rs.getString("nombre_doctor");
+					fila[6] = rs.getString("estatus");
 
 					String obs = rs.getString("observaciones");
-					fila[6] = (obs != null && !obs.trim().isEmpty()) ? obs : "Sin observaciones";
+					fila[7] = (obs != null && !obs.trim().isEmpty()) ? obs : "Sin observaciones";
 
 					modelo.addRow(fila);
 				}

@@ -4,6 +4,10 @@ import javax.swing.JOptionPane;
 
 public class Login extends javax.swing.JFrame {
 
+	private String usuario;
+	private String password;
+	private String pass;
+
 	public Login() {
 		initComponents();
 		this.setLocationRelativeTo(null);
@@ -28,7 +32,7 @@ public class Login extends javax.swing.JFrame {
 
                 jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-                jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\angel\\OneDrive\\Documentos\\NetBeansProjects\\BioImagen\\src\\main\\java\\bioimagen\\imagenes\\bioimagen.jpg")); // NOI18N
+                jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/bioimagen.jpg"))); // NOI18N
 
                 txtUsuario.setText("Usuario");
                 txtUsuario.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -111,16 +115,16 @@ public class Login extends javax.swing.JFrame {
 
         private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
 
-		String curp = txtUsuario.getText().trim().toUpperCase(); // Usamos .toUpperCase() para que el CURP siempre se envíe en mayúsculas a la BD
-		String password = String.valueOf(txtPassword.getPassword()); // Obtener los datos de los campos de texto
+		 usuario = txtUsuario.getText().trim().toUpperCase(); // Usamos .toUpperCase() para que el CURP siempre se envíe en mayúsculas a la BD
+		 password = String.valueOf(txtPassword.getPassword()); // Obtener los datos de los campos de texto
 
-		if (curp.isEmpty() || password.isEmpty()) { // Validación antes de ir a la db
+		if (usuario.isEmpty() || password.isEmpty()) { // Validación antes de ir a la db
 			JOptionPane.showMessageDialog(this, "Por favor, llena todos los campos.", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 
 		bioimagen.controlador.UsuarioDAO dao = new bioimagen.controlador.UsuarioDAO(); // Llamar al método del DAO
-		bioimagen.modelo.Usuario trabajador = dao.login(curp, password);
+		bioimagen.modelo.Usuario trabajador = dao.login(usuario, password);
 
 		if (trabajador != null) { // Evaluar el resultado
 
@@ -156,14 +160,14 @@ public class Login extends javax.swing.JFrame {
         }//GEN-LAST:event_txtUsuarioFocusLost
 
         private void txtPasswordFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusGained
-		String pass = String.valueOf(txtPassword.getPassword());
+		 pass = String.valueOf(txtPassword.getPassword());
 		if (pass.equals("123456789")) {
 			txtPassword.setText("");
 		}
         }//GEN-LAST:event_txtPasswordFocusGained
 
         private void txtPasswordFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusLost
-		String pass = String.valueOf(txtPassword.getPassword());
+		pass = String.valueOf(txtPassword.getPassword());
 		if (pass.trim().isEmpty()) {
 			txtPassword.setText("123456789");
 		}
